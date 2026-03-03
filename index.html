@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northern Table – Farm‑to‑Table Marketplace</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#8B9467',
+            secondary: '#A52A2A',
+            accent: '#3E8E41',
+            bg: '#F5F5DC',
+            text: '#333333',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --color-primary: #8B9467;
+      --color-secondary: #A52A2A;
+      --color-accent: #3E8E41;
+      --color-bg: #F5F5DC;
+      --color-text: #333333;
+      --color-white: #FFFFFF;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Source Sans Pro', sans-serif; color: var(--color-text); background: var(--color-bg); }
+    .font-heading { font-family: 'Playfair Display', serif; }
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip-link:focus {
+      left: 0;
+      top: 0;
+      width: auto;
+      height: auto;
+      background: var(--color-white);
+      color: var(--color-text);
+      padding: .5rem 1rem;
+      z-index: 1000;
+    }
+    .focus-visible:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+    .btn-primary, .btn-secondary, .input, .carousel-prev, .carousel-next {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--color-white);
+      border-radius: .5rem;
+      overflow: hidden;
+      height: 100%;
+    }
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .card-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: .5rem;
+    }
+    .card-price {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-top: auto;
+    }
+    .input {
+      width: 100%;
+      padding: .5rem 1rem;
+      border: 1px solid #ccc;
+      border-radius: .375rem;
+      background: var(--color-white);
+    }
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .carousel-track {
+      will-change: transform;
+    }
+    .social-icon:hover {
+      transform: scale(1.1);
+      transition: transform 0.2s;
+    }
+  </style>
+</head>
+<body class="font-sans">
+
+  <!-- Skip to Content -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto flex items-center justify-between px-4 py-4">
+      <a href="#" class="font-heading text-2xl text-primary">Northern Table</a>
+      <nav class="hidden md:flex space-x-6">
+        <a href="#hero" class="text-primary hover:underline focus-visible">Home</a>
+        <a href="#about" class="text-primary hover:underline focus-visible">About</a>
+        <a href="#products" class="text-primary hover:underline focus-visible">Products</a>
+        <a href="#testimonials" class="text-primary hover:underline focus-visible">Testimonials</a>
+        <a href="#contact" class="text-primary hover:underline focus-visible">Contact</a>
+      </nav>
+      <button class="nav-toggle md:hidden text-primary focus-visible" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-white shadow-md">
+      <nav class="px-4 pb-4 space-y-2">
+        <a href="#hero" class="block text-primary hover:underline focus-visible">Home</a>
+        <a href="#about" class="block text-primary hover:underline focus-visible">About</a>
+        <a href="#products" class="block text-primary hover:underline focus-visible">Products</a>
+        <a href="#testimonials" class="block text-primary hover:underline focus-visible">Testimonials</a>
+        <a href="#contact" class="block text-primary hover:underline focus-visible">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="grid gap-0">
+    <!-- Hero Section -->
+    <section id="hero" class="py-20 bg-bg flex items-center justify-center text-center fade-in">
+      <div class="max-w-2xl mx-auto px-4">
+        <h1 class="font-heading text-4xl md:text-5xl text-primary mb-4">Farm‑to‑Table Marketplace</h1>
+        <p class="text-lg md:text-xl text-primary">Bringing Local Goodness to Your Table</p>
+        <a href="#about" class="inline-block mt-6 btn-primary bg-primary text-white rounded px-6 py-3 hover:bg-primary/80 focus-visible">Learn More</a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white fade-in">
+      <div class="max-w-5xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <img src="https://picsum.photos/600/400?random=1" alt="Farm landscape" class="w-full rounded-lg shadow-lg loading-lazy" loading="lazy">
+        </div>
+        <div>
+          <h2 class="font-heading text-3xl md:text-4xl text-primary mb-4">Our Story</h2>
+          <p class="text-text mb-4">Founded in the heart of the Pacific Northwest, Northern Table connects small family farms with consumers who value freshness, sustainability, and flavor.</p>
+          <p class="text-text">We believe that food should be grown with care, harvested responsibly, and shared with the community.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-bg fade-in">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="font-heading text-3xl md:text-4xl text-primary text-center mb-12">Our Products</h2>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Product 1 -->
+          <article class="card shadow-md">
+            <img src="https://picsum.photos/400/400?random=1" alt="Apple Cider" class="w-full h-48 object-cover loading-lazy" loading="lazy">
+            <div class="card-body p-4">
+              <h3 class="card-title text-primary">Apple Cider</h3>
+              <p class="text-text mb-2">Family‑crafted cider with crisp autumn notes.</p>
+              <span class="card-price">$12.00</span>
+              <a href="#contact" class="mt-4 btn-secondary bg-secondary text-white rounded px-4 py-2 hover:bg-secondary/80 focus-visible">Inquire</a>
+            </div>
+          </article>
+          <!-- Product 2 -->
+          <article class="card shadow-md">
+            <img src="https://picsum.photos/400/400?random=2" alt="Veggie Box" class="w-full h-48 object-cover loading-lazy" loading="lazy">
+            <div class="card-body p-4">
+              <h3 class="card-title text-primary">Seasonal Veggie Box</h3>
+              <p class="text-text mb-2">Fresh, hand‑picked vegetables delivered to your door.</p>
+              <span class="card-price">$25.00</span>
+              <a href="#contact" class="mt-4 btn-secondary bg-secondary text-white rounded px-4 py-2 hover:bg-secondary/80 focus-visible">Inquire</a>
+            </div>
+          </article>
+          <!-- Product 3 -->
+          <article class="card shadow-md">
+            <img src="https://picsum.photos/400/400?random=3" alt="Smoked Salmon" class="w-full h-48 object-cover loading-lazy" loading="lazy">
+            <div class="card-body p-4">
+              <h3 class="card-title text-primary">Smoked Cedar Salmon</h3>
+              <p class="text-text mb-2">Delicately smoked over cedar for a subtle flavor.</p>
+              <span class="card-price">$22.75</span>
+              <a href="#contact" class="mt-4 btn-secondary bg-secondary text-white rounded px-4 py-2 hover:bg-secondary/80 focus-visible">Inquire</a>
+            </div>
+          </article>
+          <!-- Product 4 -->
+          <article class="card shadow-md">
+            <img src="https://picsum.photos/400/400?random=4" alt="Goat Cheese" class="w-full h-48 object-cover loading-lazy" loading="lazy">
+            <div class="card-body p-4">
+              <h3 class="card-title text-primary">Farmstead Goat Cheese</h3>
+              <p class="text-text mb-2">Creamy, tangy cheese perfect for salads.</p>
+              <span class="card-price">$9.99</span>
+              <a href="#contact" class="mt-4 btn-secondary bg-secondary text-white rounded px-4 py-2 hover:bg-secondary/80 focus-visible">Inquire</a>
+            </div>
+          </article>
+          <!-- Product 5 -->
+          <article class="card shadow-md">
+            <img src="https://picsum.photos/400/400?random=5" alt="Bread" class="w-full h-48 object-cover loading-lazy" loading="lazy">
+            <div class="card-body p-4">
+              <h3 class="card-title text-primary">Artisan Bread</h3>
+              <p class="text-text mb-2">Whole grain loaf baked daily.</p>
+              <span class="card-price">$5.50</span>
+              <a href="#contact" class="mt-4 btn-secondary bg-secondary text-white rounded px-4 py-2 hover:bg-secondary/80 focus-visible">Inquire</a>
+            </div>
+          </article>
+          <!-- Product 6 -->
+          <article class="card shadow-md">
+            <img src="https://picsum.photos/400/400?random=6" alt="Honey Jar" class="w-full h-48 object-cover loading-lazy" loading="lazy">
+            <div class="card-body p-4">
+              <h3 class="card-title text-primary">Wildflower Honey</h3>
+              <p class="text-text mb-2">Pure honey harvested from local hives.</p>
+              <span class="card-price">$8.75</span>
+              <a href="#contact" class="mt-4 btn-secondary bg-secondary text-white rounded px-4 py-2 hover:bg-secondary/80 focus-visible">Inquire</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-bg fade-in">
+      <div class="max-w-5xl mx-auto px-4 text-center">
+        <h2 class="font-heading text-3xl md:text-4xl text-primary mb-12">What Our Customers Say</h2>
+        <div class="relative overflow-hidden" data-carousel>
+          <div class="carousel-track flex transition-transform duration-500 ease-out">
+            <!-- Testimonial 1 -->
+            <blockquote class="w-full flex-shrink-0 px-8">
+              <p class="text-lg italic text-text mb-4">“The apple cider is my new fall ritual. Knowing it comes from a family farm makes each sip feel like a hug from the countryside.”</p>
+              <footer class="font-semibold text-primary">Emily R., Portland, OR</footer>
+            </blockquote>
+            <!-- Testimonial 2 -->
+            <blockquote class="w-full flex-shrink-0 px-8">
+              <p class="text-lg italic text-text mb-4">“I ordered the veggie box for my family’s dinner and the freshness was unmatched. It’s like the market set up at my doorstep.”</p>
+              <footer class="font-semibold text-primary">James K., Seattle, WA</footer>
+            </blockquote>
+            <!-- Testimonial 3 -->
+            <blockquote class="w-full flex-shrink-0 px-8">
+              <p class="text-lg italic text-text mb-4">“The smoked salmon is a game‑changer. I’ve never tasted anything so delicate and smoky at the same time.”</p>
+              <footer class="font-semibold text-primary">Sofia L., Vancouver, BC</footer>
+            </blockquote>
+          </div>
+          <button class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 bg-white rounded-full p-2 shadow-md focus-visible" aria-label="Previous testimonial">
+            <i data-lucide="chevron-left"></i>
+          </button>
+          <button class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 bg-white rounded-full p-2 shadow-md focus-visible" aria-label="Next testimonial">
+            <i data-lucide="chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white fade-in">
+      <div class="max-w-3xl mx-auto px-4">
+        <h2 class="font-heading text-3xl md:text-4xl text-primary text-center mb-6">Get in Touch</h2>
+        <p class="text-center text-text mb-8 max-w-2xl mx-auto">
+          We’d love to hear from you. Ask a question, share feedback, or request a custom order.
+        </p>
+        <form id="contact-form" class="grid gap-6" novalidate>
+          <div>
+            <label for="name" class="block mb-2 font-medium text-text">Name</label>
+            <input type="text" id="name" name="name" required class="input">
+          </div>
+          <div>
+            <label for="email" class="block mb-2 font-medium text-text">Email</label>
+            <input type="email" id="email" name="email" required class="input">
+          </div>
+          <div>
+            <label for="message" class="block mb-2 font-medium text-text">Message</label>
+            <textarea id="message" name="message" rows="5" required class="input"></textarea>
+          </div>
+          <button type="submit" class="btn-primary bg-primary text-white rounded px-6 py-3 hover:bg-primary/80 focus-visible self-start">Send Message</button>
+          <p id="form-status" class="mt-4 text-sm hidden"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-6">
+      <div class="max-w-6xl mx-auto px-4 text-center">
+        <p>&copy; <span id="year"></span> Northern Table. All rights reserved.</p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // Initialize Lucide icons
+      lucide.createIcons();
+
+      // Mobile navigation toggle
+      const navToggle = document.querySelector('.nav-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !expanded);
+        mobileMenu.classList.toggle('hidden');
+        const icon = navToggle.querySelector('i');
+        icon.setAttribute('data-lucide', expanded ? 'menu' : 'x');
+        lucide.createIcons();
+      });
+
+      // Intersection Observer for fade-in sections
+      const observerOptions = { threshold: 0.2 };
+      const fadeObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, observerOptions);
+      document.querySelectorAll('.fade-in').forEach(section => {
+        fadeObserver.observe(section);
+      });
+
+      // Carousel functionality
+      const carousel = document.querySelector('[data-carousel]');
+      if (carousel) {
+        const track = carousel.querySelector('.carousel-track');
+        const items = carousel.querySelectorAll('blockquote');
+        let index = 0;
+        const updateCarousel = () => {
+          const offset = -index * 100;
+          track.style.transform = `translateX(${offset}%)`;
+        };
+        carousel.querySelector('.carousel-prev').addEventListener('click', () => {
+          index = (index - 1 + items.length) % items.length;
+          updateCarousel();
+        });
+        carousel.querySelector('.carousel-next').addEventListener('click', () => {
+          index = (index + 1) % items.length;
+          updateCarousel();
+        });
+      }
+
+      // Contact form validation
+      const form = document.getElementById('contact-form');
+      const status = document.getElementById('form-status');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const message = form.message.value.trim();
+        if (!name || !email || !message) {
+          status.textContent = 'Please fill out all fields.';
+          status.classList.remove('text-green-600');
+          status.classList.add('text-red-600');
+          status.classList.remove('hidden');
+          return;
+        }
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+          status.textContent = 'Please enter a valid email address.';
+          status.classList.remove('text-green-600');
+          status.classList.add('text-red-600');
+          status.classList.remove('hidden');
+          return;
+        }
+        status.textContent = 'Thank you! Your message has been sent.';
+        status.classList.remove('text-red-600');
+        status.classList.add('text-green-600');
+        status.classList.remove('hidden');
+        form.reset();
+      });
+
+      // Set current year
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
